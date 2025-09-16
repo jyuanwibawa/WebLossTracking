@@ -239,11 +239,21 @@
                     <label for="trouble_category" class="form-label">Trouble Category</label>
                     <select id="trouble_category" name="trouble_category" class="form-select">
                         <option value="">-- Pilih Kategori --</option>
-                        <option value="Mesin">Mesin</option>
-                        <option value="Material">Material</option>
-                        <option value="Manpower">Manpower</option>
-                        <option value="Metode">Metode</option>
-                        <option value="Lainnya">Lainnya</option>
+                        <option value="AB_PROBLEM_AIRBAG">AB_PROBLEM_AIRBAG</option>
+                        <option value="BA_PROBLEM_BLADDER">BA_PROBLEM_BLADDER</option>
+                        <option value="BL_DEVIASI_OUTPUT">BL_DEVIASI_OUTPUT</option>
+                        <option value="MD_PROBLEM_MOULD">MD_PROBLEM_MOULD</option>
+                        <option value="MD_SUPPLY_WIP">MD_SUPPLY_WIP</option>
+                        <option value="MP_PROBLEM_MP">MP_PROBLEM_MP</option>
+                        <option value="PE_PROBLEM_PROCESS">PE_PROBLEM_PROCESS</option>
+                        <option value="QL_PROBLEM_QUALITY">QL_PROBLEM_QUALITY</option>
+                        <option value="RD_PROBLEM_RISET">RD_PROBLEM_RISET</option>
+                        <option value="TM_PROBLEM_MESIN">TM_PROBLEM_MESIN</option>
+                        <option value="TM_PROBLEM_TOOLS">TM_PROBLEM_TOOLS</option>
+                        <option value="TP_PROBLEM_PLANNING">TP_PROBLEM_PLANNING</option>
+                        <option value="TQ_QUALITY_WIP">TQ_QUALITY_WIP</option>
+                        <option value="TS_PROBLEM_SUPPORT">TS_PROBLEM_SUPPORT</option>
+                        <option value="UT_PROBLEM_UTILITY">UT_PROBLEM_UTILITY</option>
                     </select>
                 </div>
 
@@ -252,11 +262,78 @@
                     <label for="trouble_description" class="form-label">Trouble Description</label>
                     <select id="trouble_description" name="trouble_description" class="form-select">
                         <option value="">-- Pilih Deskripsi --</option>
-                        <option value="Mesin Rusak">Mesin Rusak</option>
-                        <option value="Material Tidak Sesuai">Material Tidak Sesuai</option>
-                        <option value="Kekurangan Operator">Kekurangan Operator</option>
-                        <option value="Prosedur Salah">Prosedur Salah</option>
-                        <option value="Lainnya">Lainnya</option>
+                        <option value="MD_COMPOUND">MD_COMPOUND</option>
+                        <option value="MD_CUACA">MD_CUACA</option>
+                        <option value="MD_NYLON CORD">MD_NYLON CORD</option>
+                        <option value="MD_NYLON CORD TA">MD_NYLON CORD TA</option>
+                        <option value="MP_CUTI">MP_CUTI</option>
+                        <option value="MP_HABIS KONTRAK">MP_HABIS KONTRAK</option>
+                        <option value="MP_KURANG">MP_KURANG</option>
+                        <option value="MP_OJT">MP_OJT</option>
+                        <option value="MP_SAKIT">MP_SAKIT</option>
+                        <option value="MP_SURPLUS">MP_SURPLUS</option>
+                        <option value="MP_TANPA ALASAN">MP_TANPA ALASAN</option>
+                        <option value="MP_TRAINING">MP_TRAINING</option>
+                        <option value="PC_PENDING COMPLETION">PC_PENDING COMPLETION</option>
+                        <option value="PP_CONSUME DATA">PP_CONSUME DATA</option>
+                        <option value="PP_IMBAS TROUBLE MESIN">PP_IMBAS TROUBLE MESIN</option>
+                        <option value="PP_PENGATURAN PRODUKSI">PP_PENGATURAN PRODUKSI</option>
+                        <option value="PP_PERSIAPAN SETTING AWAL PRODUKSI">PP_PERSIAPAN SETTING AWAL PRODUKSI</option>
+                        <option value="SY_SYSTEM MAINTENANCE">SY_SYSTEM MAINTENANCE</option>
+                        <option value="TA_AREA STOCK PENUH">TA_AREA STOCK PENUH</option>
+                        <option value="TA_DELAY DELIVERY KERETA">TA_DELAY DELIVERY KERETA</option>
+                        <option value="TA_DELAY DELIVERY LINNER">TA_DELAY DELIVERY LINNER</option>
+                        <option value="TA_KERETA">TA_KERETA</option>
+                        <option value="TA_LINNER">TA_LINNER</option>
+                        <option value="TG_BANJIR">TG_BANJIR</option>
+                        <option value="TG_BOCOR">TG_BOCOR</option>
+                        <option value="TG_TAMPYAS">TG_TAMPYAS</option>
+                        <option value="TM_ACCUMULATOR">TM_ACCUMULATOR</option>
+                        <option value="TM_CALENDER ROLL">TM_CALENDER ROLL</option>
+                        <option value="TM_CONVEYOR">TM_CONVEYOR</option>
+                        <option value="TM_COOLING ROLL">TM_COOLING ROLL</option>
+                        <option value="TM_FINISHING ROLL 22"">TM_FINISHING ROLL 22" </option>
+                        <option value="TM_HOP">TM_HOP</option>
+                        <option value="TM_LET OFF">TM_LET OFF</option>
+                        <option value="TM_PANEL MESIN">TM_PANEL MESIN</option>
+                        <option value="TM_POST ACCUMULATOR">TM_POST ACCUMULATOR</option>
+                        <option value="TM_PRE ACCUMULATOR">TM_PRE ACCUMULATOR</option>
+                        <option value="TM_PREHEATING ROLL 26"">TM_PREHEATING ROLL 26" </option>
+                        <option value="TM_PULL UNIT LET OFF">TM_PULL UNIT LET OFF</option>
+                        <option value="TM_PULL UNIT WIND UP">TM_PULL UNIT WIND UP</option>
+                        <option value="TM_TCU">TM_TCU</option>
+                        <option value="TM_TOPPING">TM_TOPPING</option>
+                        <option value="TM_WARMING UP ROLL">TM_WARMING UP ROLL</option>
+                        <option value="TM_WIND UP">TM_WIND UP</option>
+                        <option value="TP_GANTI SIZE">TP_GANTI SIZE</option>
+                        <option value="TP_LAY OFF">TP_LAY OFF</option>
+                        <option value="TP_MENGHABISKAN MATERIAL">TP_MENGHABISKAN MATERIAL</option>
+                        <option value="TP_MENYESUAIKAN PANJANG LINNER">TP_MENYESUAIKAN PANJANG LINNER</option>
+                        <option value="TP_PLANNING OVER">TP_PLANNING OVER</option>
+                        <option value="TP_PLANNING TIDAK SINKRON">TP_PLANNING TIDAK SINKRON</option>
+                        <option value="TP_PM MESIN BATAL">TP_PM MESIN BATAL</option>
+                        <option value="TP_PM MESIN MAJU">TP_PM MESIN MAJU</option>
+                        <option value="TP_PM MESIN MUNDUR">TP_PM MESIN MUNDUR</option>
+                        <option value="TP_PM MESIN PINDAH">TP_PM MESIN PINDAH</option>
+                        <option value="TP_PM MESIN TA">TP_PM MESIN TA</option>
+                        <option value="TP_PROSES PRODUKSI">TP_PROSES PRODUKSI</option>
+                        <option value="TP_REVISI PLANNING">TP_REVISI PLANNING</option>
+                        <option value="TP_PANJANG METERAN TOPPING">TP_PANJANG METERAN TOPPING</option>
+                        <option value="TP_SPEC BELUM DIDISTRIBUSI">TP_SPEC BELUM DIDISTRIBUSI</option>
+                        <option value="TP_SPEC TA">TP_SPEC TA</option>
+                        <option value="TP_TRIAL PE">TP_TRIAL PE</option>
+                        <option value="TP_TRIAL RND">TP_TRIAL RND</option>
+                        <option value="TP_AKURASI DATA">TP_AKURASI DATA</option>
+                        <option value="TQ_FOREIGN MATERIAL">TQ_FOREIGN MATERIAL</option>
+                        <option value="TQ_COMPOUND KERING">TQ_COMPOUND KERING</option>
+                        <option value="TQ_COMPOUND YAKE">TQ_COMPOUND YAKE</option>
+                        <option value="UT_ANGIN">UT_ANGIN</option>
+                        <option value="UT_HOIST">UT_HOIST</option>
+                        <option value="UT_LAMPU PENERANGAN MATI">UT_LAMPU PENERANGAN MATI</option>
+                        <option value="UT_LISTRIK PADAM EXTERNAL">UT_LISTRIK PADAM EXTERNAL</option>
+                        <option value="UT_LISTRIK PADAM INTERNAL">UT_LISTRIK PADAM INTERNAL</option>
+                        <option value="UT_STEAM DROP">UT_STEAM DROP</option>
+                        <option value="UT_WATER">UT_WATER</option>
                     </select>
                 </div>
             </div>

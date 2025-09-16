@@ -41,6 +41,7 @@
         <!-- Profile Information & Password Card -->
         <form action="{{ route('profile') }}" method="POST" class="card">
             @csrf
+            {{-- Method spoofing for PATCH request --}}
             @method('PATCH')
             <div class="card-header">
                 <h2 class="card-title">Profile Information</h2>
@@ -112,7 +113,8 @@
                 </p>
             </div>
             <div class="card-footer">
-                <form action="#" method="POST"
+                {{-- Updated form action to point to the correct destroy route --}}
+                <form action="{{ route('profile.destroy') }}" method="POST"
                     onsubmit="return confirm('Apakah Anda benar-benar yakin ingin menghapus akun Anda secara permanen?');">
                     @csrf
                     @method('DELETE')

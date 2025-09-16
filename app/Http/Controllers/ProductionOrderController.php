@@ -5,18 +5,41 @@ namespace App\Http\Controllers;
 use App\Models\ProductionOrder;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
-use App\Imports\ProductionOrdersImport; // Pastikan class import ini sudah Anda buat
+use App\Imports\ProductionOrdersImport;
+use App\Exports\ProductionOrdersExport; // Ditambahkan untuk fungsi export
+use Illuminate\Support\Facades\Log;
 
 class ProductionOrderController extends Controller
 {
     /**
-     * Menampilkan daftar semua production order.
+     * Menampilkan daftar semua production order dengan fungsionalitas pencarian.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        $productionOrders = ProductionOrder::latest()->paginate(15);
+        // Ambil kata kunci pencarian dari request
+        $search = $request->input('search');
+
+        // Mulai membangun query
+        $query = ProductionOrder::query();
+
+        // Jika ada kata kunci pencarian, tambahkan kondisi WHERE
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('order_number', 'like', "%{$search}%")
+                    ->orWhere('plant_code', 'like', "%{$search}%")
+                    ->orWhere('trouble_category', 'like', "%{$search}%")
+                    ->orWhere('trouble_description', 'like', "%{$search}%");
+            });
+        }
+
+        // Ambil data, urutkan berdasarkan tanggal terbaru, lalu paginasi
+        $productionOrders = $query->latest('basic_start_date')
+            ->paginate(15)
+            ->withQueryString();
+
         // Path view diubah ke direktori 'Produksi'
         return view('Produksi.index', compact('productionOrders'));
     }
@@ -28,7 +51,6 @@ class ProductionOrderController extends Controller
      */
     public function create()
     {
-        // Path view diubah ke direktori 'Produksi'
         return view('Produksi.create');
     }
 
@@ -70,7 +92,6 @@ class ProductionOrderController extends Controller
      */
     public function show(ProductionOrder $productionOrder)
     {
-        // Path view diubah ke direktori 'Produksi' (asumsi ada file show.blade.php)
         return view('Produksi.show', compact('productionOrder'));
     }
 
@@ -82,7 +103,6 @@ class ProductionOrderController extends Controller
      */
     public function edit(ProductionOrder $productionOrder)
     {
-        // Path view diubah ke direktori 'Produksi'
         return view('Produksi.edit', compact('productionOrder'));
     }
 
@@ -129,19 +149,6 @@ class ProductionOrderController extends Controller
         return redirect()->route('production-orders.index')->with('success', 'Production Order berhasil dihapus.');
     }
 
-    // --- FUNGSI UNTUK IMPORT EXCEL ---
-
-    /**
-     * Menampilkan form untuk upload file excel.
-     *
-     * @return \Illuminate\View\View
-     */
-    public function showImportForm()
-    {
-        // Path view diubah ke direktori 'Produksi' (asumsi ada file import.blade.php)
-        return view('Produksi.import');
-    }
-
     /**
      * Menjalankan proses impor dari file excel.
      *
@@ -158,8 +165,21 @@ class ProductionOrderController extends Controller
             Excel::import(new ProductionOrdersImport, $request->file('file'));
             return redirect()->route('production-orders.index')->with('success', 'Data berhasil diimpor!');
         } catch (\Exception $e) {
-            // Tangani error, misalnya format excel tidak sesuai atau error lainnya
-            return back()->withErrors(['error' => 'Terjadi kesalahan saat mengimpor data: ' . $e->getMessage()]);
+            Log::error('Gagal impor data produksi: ' . $e->getMessage());
+            return redirect()->route('production-orders.index')->with('error', 'Gagal mengimpor data. Pastikan format file Anda sudah benar.');
         }
+    }
+
+    /**
+     * Menangani ekspor data ke file Excel.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     */
+    public function export(Request $request)
+    {
+        $search = $request->input('search');
+        $fileName = 'production-orders-' . date('Y-m-d-His') . '.xlsx';
+        return Excel::download(new ProductionOrdersExport($search), $fileName);
     }
 }

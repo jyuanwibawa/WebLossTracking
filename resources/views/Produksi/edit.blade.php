@@ -2,133 +2,133 @@
 
 @section('content')
 <style>
-    /* Styles are inherited from create.blade.php for consistency */
-    .content-area {
-        flex: 1;
-        padding: 32px;
-        background-color: #F9FAFB;
-        font-family: 'Inter', sans-serif;
-    }
+/* Styles are inherited from create.blade.php for consistency */
+.content-area {
+    flex: 1;
+    padding: 32px;
+    background-color: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+}
 
-    .card {
-        background-color: #ffffff;
-        border-radius: 8px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        overflow: hidden;
-    }
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
 
-    .header-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 24px;
-    }
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
 
-    .header-container h1 {
-        font-size: 1.875rem;
-        font-weight: 700;
-        color: #1F2937;
-    }
+.header-container h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1F2937;
+}
 
-    .btn {
-        padding: 8px 16px;
-        color: #ffffff;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: background-color 0.2s ease;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-        display: inline-flex;
-        align-items: center;
-        border: none;
-        cursor: pointer;
-    }
+.btn {
+    padding: 8px 16px;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    display: inline-flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
 
-    .btn i {
-        margin-right: 8px;
-    }
+.btn i {
+    margin-right: 8px;
+}
 
-    .btn-gray {
-        background-color: #6B7280;
-    }
+.btn-gray {
+    background-color: #6B7280;
+}
 
-    .btn-gray:hover {
-        background-color: #4B5563;
-    }
+.btn-gray:hover {
+    background-color: #4B5563;
+}
 
-    .btn-blue {
-        background-color: #2563EB;
-    }
+.btn-blue {
+    background-color: #2563EB;
+}
 
-    .btn-blue:hover {
-        background-color: #1D4ED8;
-    }
+.btn-blue:hover {
+    background-color: #1D4ED8;
+}
 
-    .form-card {
-        padding: 32px;
-    }
+.form-card {
+    padding: 32px;
+}
 
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #1F2937;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #E5E7EB;
+}
+
+@media (max-width: 768px) {
     .form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        grid-template-columns: 1fr;
     }
-
-    .form-group {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .form-label {
-        margin-bottom: 8px;
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: #374151;
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid #D1D5DB;
-        border-radius: 6px;
-        font-size: 1rem;
-        color: #1F2937;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
-        outline: none;
-        border-color: #2563EB;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-    }
-
-    .form-textarea {
-        resize: vertical;
-        min-height: 120px;
-    }
-
-    .full-width {
-        grid-column: 1 / -1;
-    }
-
-    .form-footer {
-        display: flex;
-        justify-content: flex-end;
-        gap: 16px;
-        margin-top: 32px;
-        padding-top: 24px;
-        border-top: 1px solid #E5E7EB;
-    }
-
-    @media (max-width: 768px) {
-        .form-grid {
-            grid-template-columns: 1fr;
-        }
-    }
+}
 </style>
 
 <main class="content-area">
@@ -238,26 +238,30 @@
                         value="{{ old('confirmed_yield_quantity', $productionOrder->confirmed_yield_quantity) }}">
                 </div>
 
+                {{-- ============================================= --}}
+                {{-- SECTION DROPDOWN YANG DIPERBARUI --}}
+                {{-- ============================================= --}}
+
                 {{-- Trouble Category --}}
                 <div class="form-group full-width">
                     <label for="trouble_category" class="form-label">Trouble Category</label>
                     <select id="trouble_category" name="trouble_category" class="form-select">
                         <option value="">-- Pilih Kategori --</option>
-                        <option value="Mesin"
-                            {{ old('trouble_category', $productionOrder->trouble_category) == 'Mesin' ? 'selected' : '' }}>
-                            Mesin</option>
-                        <option value="Material"
-                            {{ old('trouble_category', $productionOrder->trouble_category) == 'Material' ? 'selected' : '' }}>
-                            Material</option>
-                        <option value="Manpower"
-                            {{ old('trouble_category', $productionOrder->trouble_category) == 'Manpower' ? 'selected' : '' }}>
-                            Manpower</option>
-                        <option value="Metode"
-                            {{ old('trouble_category', $productionOrder->trouble_category) == 'Metode' ? 'selected' : '' }}>
-                            Metode</option>
-                        <option value="Lainnya"
-                            {{ old('trouble_category', $productionOrder->trouble_category) == 'Lainnya' ? 'selected' : '' }}>
-                            Lainnya</option>
+                        @php
+                        $categories = [
+                        'AB_PROBLEM_AIRBAG', 'BA_PROBLEM_BLADDER', 'BL_DEVIASI_OUTPUT',
+                        'MD_PROBLEM_MOULD', 'MD_SUPPLY_WIP', 'MP_PROBLEM_MP',
+                        'PE_PROBLEM_PROCESS', 'QL_PROBLEM_QUALITY', 'RD_PROBLEM_RISET',
+                        'TM_PROBLEM_MESIN', 'TM_PROBLEM_TOOLS', 'TP_PROBLEM_PLANNING',
+                        'TQ_QUALITY_WIP', 'TS_PROBLEM_SUPPORT', 'UT_PROBLEM_UTILITY'
+                        ];
+                        @endphp
+                        @foreach ($categories as $category)
+                        <option value="{{ $category }}"
+                            {{ old('trouble_category', $productionOrder->trouble_category) == $category ? 'selected' : '' }}>
+                            {{ $category }}
+                        </option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -266,21 +270,34 @@
                     <label for="trouble_description" class="form-label">Trouble Description</label>
                     <select id="trouble_description" name="trouble_description" class="form-select">
                         <option value="">-- Pilih Deskripsi --</option>
-                        <option value="Mesin Rusak"
-                            {{ old('trouble_description', $productionOrder->trouble_description) == 'Mesin Rusak' ? 'selected' : '' }}>
-                            Mesin Rusak</option>
-                        <option value="Material Tidak Sesuai"
-                            {{ old('trouble_description', $productionOrder->trouble_description) == 'Material Tidak Sesuai' ? 'selected' : '' }}>
-                            Material Tidak Sesuai</option>
-                        <option value="Kekurangan Operator"
-                            {{ old('trouble_description', $productionOrder->trouble_description) == 'Kekurangan Operator' ? 'selected' : '' }}>
-                            Kekurangan Operator</option>
-                        <option value="Prosedur Salah"
-                            {{ old('trouble_description', $productionOrder->trouble_description) == 'Prosedur Salah' ? 'selected' : '' }}>
-                            Prosedur Salah</option>
-                        <option value="Lainnya"
-                            {{ old('trouble_description', $productionOrder->trouble_description) == 'Lainnya' ? 'selected' : '' }}>
-                            Lainnya</option>
+                        @php
+                        $descriptions = [
+                        'MD_COMPOUND', 'MD_CUACA', 'MD_NYLON CORD', 'MD_NYLON CORD TA', 'MP_CUTI', 'MP_HABIS KONTRAK',
+                        'MP_KURANG', 'MP_OJT', 'MP_SAKIT', 'MP_SURPLUS', 'MP_TANPA ALASAN', 'MP_TRAINING',
+                        'PC_PENDING COMPLETION', 'PP_CONSUME DATA', 'PP_IMBAS TROUBLE MESIN', 'PP_PENGATURAN PRODUKSI',
+                        'PP_PERSIAPAN SETTING AWAL PRODUKSI', 'SY_SYSTEM MAINTENANCE', 'TA_AREA STOCK PENUH',
+                        'TA_DELAY DELIVERY KERETA', 'TA_DELAY DELIVERY LINNER', 'TA_KERETA', 'TA_LINNER', 'TG_BANJIR',
+                        'TG_BOCOR', 'TG_TAMPYAS', 'TM_ACCUMULATOR', 'TM_CALENDER ROLL', 'TM_CONVEYOR', 'TM_COOLING
+                        ROLL',
+                        'TM_FINISHING ROLL 22"', 'TM_HOP', 'TM_LET OFF', 'TM_PANEL MESIN', 'TM_POST ACCUMULATOR',
+                        'TM_PRE ACCUMULATOR', 'TM_PREHEATING ROLL 26"', 'TM_PULL UNIT LET OFF', 'TM_PULL UNIT WIND UP',
+                        'TM_TCU', 'TM_TOPPING', 'TM_WARMING UP ROLL', 'TM_WIND UP', 'TP_GANTI SIZE', 'TP_LAY OFF',
+                        'TP_MENGHABISKAN MATERIAL', 'TP_MENYESUAIKAN PANJANG LINNER', 'TP_PLANNING OVER',
+                        'TP_PLANNING TIDAK SINKRON', 'TP_PM MESIN BATAL', 'TP_PM MESIN MAJU', 'TP_PM MESIN MUNDUR',
+                        'TP_PM MESIN PINDAH', 'TP_PM MESIN TA', 'TP_PROSES PRODUKSI', 'TP_REVISI PLANNING',
+                        'TP_PANJANG METERAN TOPPING', 'TP_SPEC BELUM DIDISTRIBUSI', 'TP_SPEC TA', 'TP_TRIAL PE',
+                        'TP_TRIAL RND', 'TP_AKURASI DATA', 'TQ_FOREIGN MATERIAL', 'TQ_COMPOUND KERING', 'TQ_COMPOUND
+                        YAKE',
+                        'UT_ANGIN', 'UT_HOIST', 'UT_LAMPU PENERANGAN MATI', 'UT_LISTRIK PADAM EXTERNAL',
+                        'UT_LISTRIK PADAM INTERNAL', 'UT_STEAM DROP', 'UT_WATER'
+                        ];
+                        @endphp
+                        @foreach ($descriptions as $description)
+                        <option value="{{ $description }}"
+                            {{ old('trouble_description', $productionOrder->trouble_description) == $description ? 'selected' : '' }}>
+                            {{ $description }}
+                        </option>
+                        @endforeach
                     </select>
                 </div>
             </div>

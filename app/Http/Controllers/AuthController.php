@@ -69,7 +69,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             // 3. Mengalihkan ke halaman 'app' setelah login berhasil.
-            return redirect()->intended('/app');
+            return redirect()->intended('/dashboard');
         }
 
         // 4. Jika login gagal, kembali ke halaman login dengan pesan error.

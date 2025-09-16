@@ -2,52 +2,61 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController; // <-- TAMBAHKAN INI
 use App\Http\Controllers\ProductionOrderController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
+| Di sini Anda dapat mendaftarkan rute web untuk aplikasi Anda.
 |
 */
 
+// --- Halaman Utama & Rute Publik ---
+// Pengguna yang belum login akan diarahkan ke halaman login.
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
 
-// --- Authentication Routes ---
-Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('login', [AuthController::class, 'login']);
-Route::get('register', [AuthController::class, 'showRegistrationForm'])->name('register');
-Route::post('register', [AuthController::class, 'register']);
-Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+// --- Rute Autentikasi ---
+// Menggunakan 'guest' middleware agar pengguna yang sudah login tidak bisa mengakses halaman ini lagi.
+Route::middleware(['guest'])->group(function () {
+    Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [AuthController::class, 'login']);
+    Route::get('register', [AuthController::class, 'showRegistrationForm'])->name('register');
+    Route::post('register', [AuthController::class, 'register']);
+});
+
+// Route logout hanya bisa diakses oleh pengguna yang sudah login.
+Route::post('logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 
-// --- Authenticated Routes ---
+// --- Rute yang Memerlukan Autentikasi ---
 Route::middleware(['auth'])->group(function () {
 
-    Route::get('/app', function () {
-        return view('layouts.app');
-    })->name('app');
+    // --- Rute Dashboard ---
+    // GANTI BLOK INI: Mengarahkan ke DashboardController untuk mengambil data dinamis.
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // ----------------------
 
-    // Profile Routes
+    // --- Rute Profil Pengguna ---
     Route::get('/profile', [UserController::class, 'showProfile'])->name('profile');
-    Route::post('/profile', [UserController::class, 'updateProfile']);
+    Route::patch('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
+    Route::delete('/profile', [UserController::class, 'destroy'])->name('profile.destroy');
 
-    // --- Production Order & Data Management Routes ---
-
-    // Custom Import Routes must be defined before the resource route
-    Route::get('/production-orders/import', [ProductionOrderController::class, 'showImportForm'])->name('production-orders.import.form');
-    Route::post('/production-orders/import', [ProductionOrderController::class, 'import'])->name('production-orders.import');
-
-    // CRUD Resource Route for Production Orders
+    // --- Rute Manajemen Data Produksi ---
+    // Rute Resource untuk Production Orders (mencakup index, create, store, show, edit, update, destroy)
     Route::resource('production-orders', ProductionOrderController::class);
 
-    // Link /data-management from sidebar to production order index
+    // Rute tambahan untuk import dan export
+    Route::prefix('production-orders')->name('production-orders.')->group(function () {
+        Route::post('/import', [ProductionOrderController::class, 'import'])->name('import');
+        Route::get('/export', [ProductionOrderController::class, 'export'])->name('export');
+    });
+
+    // Alias untuk akses mudah dari sidebar
     Route::get('/data-management', [ProductionOrderController::class, 'index'])->name('data-management');
 });
